@@ -17,14 +17,14 @@
         }
 
         .top-header {
-            background-color: #2c3e50;
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
             color: white;
             padding: 8px 0;
             font-size: 14px;
         }
 
         .hero-section {
-            background: linear-gradient(135deg, #6c5ce7 0%, #5f3dc4 100%);
+            background: linear-gradient(135deg, #4cc9f0 0%, #4361ee 100%);
             color: white;
             padding: 80px 0;
             position: relative;
@@ -42,10 +42,10 @@
             align-items: center;
             justify-content: center;
             font-size: 48px;
-            background: rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.15);
             border-radius: 12px;
             color: rgba(255,255,255,0.95);
-            box-shadow: 0 8px 20px rgba(15,23,42,0.12);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.2);
         }
 
         .hero-title {
@@ -65,12 +65,12 @@
         .hero-description {
             font-size: 1.1rem;
             margin-bottom: 2rem;
-            opacity: 0.8;
+            opacity: 0.9;
         }
 
         .btn-guide {
-            background-color: white;
-            color: #6c5ce7;
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            color: white;
             border: none;
             padding: 12px 30px;
             border-radius: 25px;
@@ -80,14 +80,15 @@
         }
 
         .btn-guide:hover {
-            background-color: #f8f9fa;
-            color: #5f3dc4;
+            background: linear-gradient(135deg, #ffd166 0%, #ffb700 100%);
+            color: #fff;
             transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
         }
 
         .content-section {
             padding: 60px 0;
-            background-color: #f8f9fa;
+            background-color: #f0f2f5;
         }
 
         .section-title {
@@ -105,7 +106,7 @@
             left: 0;
             width: 60px;
             height: 4px;
-            background: linear-gradient(90deg, #ffd32a 0%, #6c5ce7 100%);
+            background: linear-gradient(90deg, #4cc9f0 0%, #4361ee 100%);
             border-radius: 2px;
         }
 
@@ -113,9 +114,14 @@
             background: white;
             border-radius: 15px;
             padding: 30px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.1);
             height: 100%;
-            border: 1px solid #e9ecef;
+            border: 1px solid #d1d5db;
+        }
+
+        .info-card:hover {
+            box-shadow: 0 8px 20px rgba(255, 209, 102, 0.2);
+            border-color: #ffb700;
         }
 
         .info-title {
@@ -137,66 +143,7 @@
         }
 
         .info-value {
-            color: #6c757d;
-        }
-
-        /* Faculty Cards */
-        .faculty-card {
-            background: white;
-            border-radius: 15px;
-            padding: 25px;
-            text-align: center;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
-            height: 100%;
-            border: 1px solid #e9ecef;
-            transition: transform 0.3s ease;
-        }
-
-        .faculty-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .faculty-avatar {
-            margin-bottom: 20px;
-        }
-
-        .avatar-circle {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #6c5ce7 0%, #5f3dc4 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto;
-            color: white;
-            font-size: 30px;
-        }
-
-        .faculty-name {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: #2c3e50;
-            margin-bottom: 8px;
-        }
-
-        .faculty-title {
-            font-size: 0.95rem;
-            color: #6c5ce7;
-            margin-bottom: 5px;
-            font-weight: 500;
-        }
-
-        .faculty-dept {
-            font-size: 0.9rem;
-            color: #6c757d;
-            margin-bottom: 8px;
-        }
-
-        .faculty-email {
-            font-size: 0.85rem;
-            color: #868e96;
-            margin-bottom: 0;
+            color: #4361ee;
         }
 
         /* News Cards */
@@ -204,10 +151,17 @@
             background: white;
             border-radius: 15px;
             padding: 25px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.1);
             height: 100%;
-            border: 1px solid #e9ecef;
-            border-left: 4px solid #ffd32a;
+            border: 1px solid #d1d5db;
+            border-left: 4px solid #4cc9f0;
+            transition: all 0.3s ease;
+        }
+
+        .news-card:hover {
+            box-shadow: 0 8px 20px rgba(255, 209, 102, 0.2);
+            border-left-color: #ffb700;
+            transform: translateY(-5px);
         }
 
         .news-title {
@@ -219,7 +173,7 @@
 
         .news-year {
             font-size: 0.9rem;
-            color: #6c5ce7;
+            color: #4361ee;
             font-weight: 500;
             margin-bottom: 12px;
         }
@@ -236,10 +190,17 @@
             background: white;
             border-radius: 15px;
             padding: 25px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.1);
             height: 100%;
-            border: 1px solid #e9ecef;
-            border-left: 4px solid #6c5ce7;
+            border: 1px solid #d1d5db;
+            border-left: 4px solid #4361ee;
+            transition: all 0.3s ease;
+        }
+
+        .achievement-card:hover {
+            box-shadow: 0 8px 20px rgba(255, 209, 102, 0.2);
+            border-left-color: #ffb700;
+            transform: translateY(-5px);
         }
 
         .achievement-title {
@@ -258,9 +219,76 @@
 
         .achievement-meta {
             font-size: 0.9rem;
-            color: #6c5ce7;
+            color: #4361ee;
             font-weight: 500;
             margin-bottom: 0;
+        }
+
+        /* Faculty Section Styles */
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .faculty-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.1);
+            border: 1px solid #d1d5db;
+            transition: all 0.3s ease;
+        }
+        
+        .faculty-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 209, 102, 0.2);
+            border-color: #ffb700;
+        }
+        
+        .faculty-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+        }
+        
+        .faculty-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+        
+        .faculty-title {
+            font-size: 0.95rem;
+            color: #4361ee;
+            margin-bottom: 5px;
+        }
+        
+        .faculty-department {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-bottom: 10px;
+        }
+        
+        .faculty-email {
+            font-size: 0.85rem;
+            color: #4361ee;
+        }
+
+        @media (max-width: 768px) {
+            .faculty-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -275,7 +303,7 @@
                 <div class="col-md-4 text-end">
                     @auth
                         <div class="d-flex gap-2 justify-content-end">
-                            <a href="{{ route('admin.dashboard') }}" class="auth-btn" style="background:#28a745;">
+                            <a href="{{ route('admin.dashboard') }}" class="auth-btn" style="background:linear-gradient(135deg, #28a745 0%, #20c997 100%);">
                                 <i class="fas fa-cog"></i> Admin
                             </a>
                             <form method="POST" action="{{ route('logout') }}" style="display:inline">
@@ -302,10 +330,10 @@
                     </p>
                     <div style="display:flex;gap:10px;flex-wrap:wrap">
                         <a href="{{ route('curriculum') }}" class="btn btn-guide">คู่มือหลักสูตร</a>
-                        <a href="{{ route('academic') }}" class="btn btn-guide" style="background:rgba(255,255,255,0.12);color:#fff;text-decoration:none">หน้าวิชาการ</a>
-                        <a href="{{ route('showcase') }}" class="btn btn-guide" style="background:rgba(255,255,255,0.12);color:#fff;text-decoration:none">อาจารย์และผลงาน</a>
+                        <a href="{{ route('academic') }}" class="btn btn-guide">หน้าวิชาการ</a>
+                        <a href="{{ route('showcase') }}" class="btn btn-guide">อาจารย์และผลงาน</a>
                         @auth
-                            <a href="{{ route('program.edit') }}" class="btn btn-guide" style="background:rgba(255,255,255,0.12);color:#fff">แก้ไขหลักสูตร</a>
+                            <a href="{{ route('program.edit') }}" class="btn btn-guide">แก้ไขหลักสูตร</a>
                         @endauth
                     </div>
                     @if(isset($updatedAt))
@@ -362,6 +390,47 @@
                         </div>
                     </div>
                 </div>
+            </div>
+
+            <!-- Faculty Section -->
+            <div class="mt-5">
+                 <h2 class="section-title">อาจารย์ผู้สอน</h2>
+            <div class="faculty-grid">
+                @forelse($faculties as $faculty)
+                <div class="faculty-card">
+                    <h4 class="faculty-name">{{ $faculty->name_th }}</h4>
+                    <p class="faculty-title">{{ $faculty->title_th }}</p>
+                    @if($faculty->email)
+                        <p class="faculty-email">{{ $faculty->email }}</p>
+                    @endif
+                </div>
+                @empty
+                <div class="faculty-card">
+                    <h4 class="faculty-name">ผศ.ดร.อุษณีย์ ภักดีตระกูลวงศ์</h4>
+                <p class="faculty-title">ประธานคณะ สาขาวิชา</p>
+                </div>
+
+                <div class="faculty-card">
+                    <h4 class="faculty-name">ผศ.ดร. วรเชษฐ์ อุทธา</h4>
+                    <p class="faculty-title">รองประธานคณะ (ประธานสาขา)</p>
+                </div>
+
+                <div class="faculty-card">
+                    <h4 class="faculty-name">ผศ.สมเกียรติ ช่อเหมือน</h4>
+                    <p class="faculty-title">รองประธานฯ ฝ่ายนโยบายและแผน</p>
+                </div>
+
+                <div class="faculty-card">
+                    <h4 class="faculty-name">ผศ.นฤพล สุวรรณวิจิตร</h4>
+                    <p class="faculty-title">รองประธานฯ ฝ่ายประกันคุณภาพฯ</p>
+                </div>
+
+                <div class="faculty-card">
+                    <h4 class="faculty-name">อาจารย์ ดร.สุพิฌาย์ จันทร์เรือง</h4>
+                    <p class="faculty-title">รองประธานคณะ ฝ่ายกิจการนักศึกษา</p>
+                </div>
+                @endforelse
+            </div>
             </div>
         </div>
     </section>

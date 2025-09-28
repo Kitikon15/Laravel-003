@@ -3,7 +3,7 @@
 @section('content')
     <h2>Login</h2>
     @if($errors->any())
-        <div style="color:#b91c1c">{{ $errors->first() }}</div>
+        <div style="color:#cc4d00;background:#fff0e6;padding:10px;border-radius:6px;margin-bottom:12px">{{ $errors->first() }}</div>
     @endif
     <form method="POST" action="{{ route('login.attempt') }}">
         @csrf
@@ -16,8 +16,7 @@
             <input id="password" type="password" name="password" required>
         </div>
         <div>
-            <button class="btn" type="submit">Login</button>
+            <button class="btn" type="submit" style="background-color:#ff6b35;border:none">Login</button>
         </div>
     </form>
 @endsection
-

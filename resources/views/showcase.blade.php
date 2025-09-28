@@ -3,7 +3,7 @@
 @section('content')
 <style>
     .section-header {
-        background: linear-gradient(90deg, #ffd32a 0%, #007bff 100%);
+        background: linear-gradient(90deg, #4cc9f0 0%, #4361ee 100%);
         height: 4px;
         margin-bottom: 30px;
         border-radius: 2px;
@@ -29,19 +29,21 @@
         border-radius: 10px;
         padding: 25px;
         text-align: center;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-        border: 1px solid #e9ecef;
-        transition: transform 0.3s ease;
+        box-shadow: 0 4px 12px rgba(67, 97, 238, 0.1);
+        border: 1px solid #d1d5db;
+        transition: all 0.3s ease;
     }
     
     .faculty-card:hover {
         transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(255, 209, 102, 0.2);
+        border-color: #ffb700;
     }
     
     .faculty-avatar {
         width: 80px;
         height: 80px;
-        background: #007bff;
+        background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
         border-radius: 50%;
         margin: 0 auto 20px;
         display: flex;
@@ -49,6 +51,14 @@
         justify-content: center;
         color: white;
         font-size: 2rem;
+        overflow: hidden;
+    }
+    
+    .faculty-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
     }
     
     .faculty-name {
@@ -60,7 +70,7 @@
     
     .faculty-title {
         font-size: 0.95rem;
-        color: #6c757d;
+        color: #4361ee;
         margin-bottom: 5px;
     }
     
@@ -72,7 +82,7 @@
     
     .faculty-email {
         font-size: 0.85rem;
-        color: #007bff;
+        color: #4361ee;
     }
     
     .news-grid {
@@ -86,9 +96,15 @@
         background: white;
         border-radius: 10px;
         padding: 25px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-        border: 1px solid #e9ecef;
-        border-left: 4px solid #ffd32a;
+        box-shadow: 0 4px 12px rgba(67, 97, 238, 0.1);
+        border: 1px solid #d1d5db;
+        border-left: 4px solid #4cc9f0;
+        transition: all 0.3s ease;
+    }
+    
+    .news-item:hover {
+        box-shadow: 0 8px 20px rgba(255, 209, 102, 0.2);
+        border-left-color: #ffb700;
     }
     
     .news-title {
@@ -100,7 +116,7 @@
     
     .news-year {
         font-size: 0.9rem;
-        color: #007bff;
+        color: #4361ee;
         font-weight: 500;
         margin-bottom: 12px;
     }
@@ -121,9 +137,15 @@
         background: white;
         border-radius: 10px;
         padding: 25px;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-        border: 1px solid #e9ecef;
-        border-left: 4px solid #007bff;
+        box-shadow: 0 4px 12px rgba(67, 97, 238, 0.1);
+        border: 1px solid #d1d5db;
+        border-left: 4px solid #4361ee;
+        transition: all 0.3s ease;
+    }
+    
+    .alumni-item:hover {
+        box-shadow: 0 8px 20px rgba(255, 209, 102, 0.2);
+        border-left-color: #ffb700;
     }
     
     .alumni-title {
@@ -142,7 +164,7 @@
     
     .alumni-meta {
         font-size: 0.85rem;
-        color: #007bff;
+        color: #4361ee;
         font-weight: 500;
     }
     
@@ -166,56 +188,51 @@
         <div class="section-header"></div>
         
         <div class="faculty-grid">
-            <div class="faculty-card">
-                <div class="faculty-avatar">
-                    <i class="fas fa-user"></i>
-                </div>
-                <h4 class="faculty-name">ผศ.ดร.สุชาญ์ ภักดีศรธุรกุลดี</h4>
-                <p class="faculty-title">ประธานคณะ สาขาวิชา</p>
-                <p class="faculty-department"></p>
-                <p class="faculty-email">suchan@university.edu</p>
-            </div>
-            
-            <div class="faculty-card">
-                <div class="faculty-avatar">
-                    <i class="fas fa-user"></i>
-                </div>
-                <h4 class="faculty-name">ผศ.ดร. วราเชษฐ์ ธุหรา</h4>
-                <p class="faculty-title">รองประธานคณะ (ประธานสาขา)</p>
-                <p class="faculty-department"></p>
-                <p class="faculty-email">warachet@university.edu</p>
-            </div>
-            
-            <div class="faculty-card">
-                <div class="faculty-avatar">
-                    <i class="fas fa-user"></i>
-                </div>
-                <h4 class="faculty-name">ผศ.สมเกียรติ ช่องเพื่อน</h4>
-                <p class="faculty-title">รองประธานคณะ ฝ่ายโครงการและธุรกิจแนะแนม</p>
-                <p class="faculty-department"></p>
-                <p class="faculty-email">somkiat@university.edu</p>
-            </div>
-            
-            <div class="faculty-card">
-                <div class="faculty-avatar">
-                    <i class="fas fa-user"></i>
-                </div>
-                <h4 class="faculty-name">ผศ.นฤพงค์ สุวรรณวิจักร</h4>
-                <p class="faculty-title">รองประธานคณะ ฝ่ายประกันคุณภาพ</p>
-                <p class="faculty-department"></p>
-                <p class="faculty-email">naruphong@university.edu</p>
-            </div>
-            
-            <div class="faculty-card">
-                <div class="faculty-avatar">
-                    <i class="fas fa-user"></i>
-                </div>
-                <h4 class="faculty-name">อาจารย์ ดร.สุพินชฏ์ จันทร์เรือง</h4>
-                <p class="faculty-title">รองประธานคณะ ฝ่ายกิจการนักศึกษา</p>
-                <p class="faculty-department"></p>
-                <p class="faculty-email">supinchot@university.edu</p>
-            </div>
+    <div class="faculty-card">
+        <div class="faculty-avatar">
+            <img src="https://sc.npru.ac.th/sc_major/assets/images/lecturer/1706694016_43d4f45dca2d4f9011a4.jpg" alt="ผศ.ดร.อุษณีย์ ภักดีตระกูลวงศ์">
         </div>
+        <h4 class="faculty-name">ผศ.ดร.อุษณีย์ ภักดีตระกูลวงศ์</h4>
+        <p class="faculty-title">ประธานคณะ สาขาวิชา</p>
+        <p class="faculty-department"></p>
+    </div>
+    
+    <div class="faculty-card">
+        <div class="faculty-avatar">
+            <img src="https://sc.npru.ac.th/sc_major/assets/images/lecturer/1706693986_c5a3e8541b6f087048fa.jpg" alt="ผศ.ดร. วรเชษฐ์ อุทธา">
+        </div>
+        <h4 class="faculty-name">ผศ.ดร. วรเชษฐ์ อุทธา</h4>
+        <p class="faculty-title">รองประธานคณะ (ประธานสาขา)</p>
+        <p class="faculty-department"></p>
+    </div>
+    
+    <div class="faculty-card">
+        <div class="faculty-avatar">
+            <img src="https://sc.npru.ac.th/sc_major/assets/images/lecturer/1706694064_e094c4d933ac0ed7cd03.jpg" alt="ผศ.สมเกียรติ ช่อเหมือน">
+        </div>
+        <h4 class="faculty-name">ผศ.สมเกียรติ ช่อเหมือน</h4>
+        <p class="faculty-title">รองประธานฯ ฝ่ายนโยบายและแผน</p>
+        <p class="faculty-department"></p>
+    </div>
+    
+    <div class="faculty-card">
+        <div class="faculty-avatar">
+            <img src="https://sc.npru.ac.th/sc_major/assets/images/lecturer/1716485261_38d6e57b8d63fe377d25.jpg" alt="ผศ.นฤพล สุวรรณวิจิตร">
+        </div>
+        <h4 class="faculty-name">ผศ.นฤพล สุวรรณวิจิตร</h4>
+        <p class="faculty-title">รองประธานฯ ฝ่ายประกันคุณภาพฯ</p>
+        <p class="faculty-department"></p>
+    </div>
+    
+    <div class="faculty-card">
+        <div class="faculty-avatar">
+            <img src="https://sc.npru.ac.th/sc_major/assets/images/lecturer/1706694139_d6a2ba899f7470f5fd45.png" alt="อาจารย์ ดร.สุพิฌาย์ จันทร์เรือง">
+        </div>
+        <h4 class="faculty-name">อาจารย์ ดร.สุพิฌาย์ จันทร์เรือง</h4>
+        <p class="faculty-title">รองประธานคณะ ฝ่ายกิจการนักศึกษา</p>
+        <p class="faculty-department"></p>
+    </div>
+</div>
     </div>
 
     <!-- Student Work Section -->

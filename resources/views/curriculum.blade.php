@@ -13,12 +13,12 @@
             font-family: 'Sarabun', sans-serif;
             margin: 0;
             padding: 0;
-            background-color: #f8f9fa;
+            background-color: #f0f2f5;
             line-height: 1.6;
         }
 
         .top-header {
-            background-color: #2c3e50;
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
             color: white;
             padding: 8px 0;
             font-size: 14px;
@@ -28,7 +28,7 @@
             background: white;
             padding: 40px 0;
             text-align: center;
-            border-bottom: 2px solid #e9ecef;
+            border-bottom: 2px solid #d1d5db;
         }
 
         .curriculum-title {
@@ -40,7 +40,7 @@
 
         .curriculum-subtitle {
             font-size: 1.5rem;
-            color: #6c757d;
+            color: #4361ee;
             font-weight: 400;
         }
 
@@ -54,7 +54,7 @@
             color: #2c3e50;
             margin-bottom: 30px;
             padding-bottom: 10px;
-            border-bottom: 3px solid #007bff;
+            border-bottom: 3px solid #4361ee;
             display: inline-block;
         }
 
@@ -62,9 +62,15 @@
             background: white;
             border-radius: 10px;
             padding: 30px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.1);
             margin-bottom: 30px;
-            border: 1px solid #e9ecef;
+            border: 1px solid #d1d5db;
+            transition: all 0.3s ease;
+        }
+
+        .curriculum-info-card:hover {
+            box-shadow: 0 8px 20px rgba(255, 209, 102, 0.2);
+            border-color: #ffb700;
         }
 
         .info-row {
@@ -85,7 +91,7 @@
         }
 
         .info-value {
-            color: #6c757d;
+            color: #4361ee;
             font-size: 1rem;
         }
 
@@ -100,18 +106,20 @@
             background: white;
             border-radius: 10px;
             padding: 25px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            border: 1px solid #e9ecef;
-            transition: transform 0.3s ease;
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.1);
+            border: 1px solid #d1d5db;
+            transition: all 0.3s ease;
         }
 
         .news-item:hover {
             transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 209, 102, 0.2);
+            border-color: #ffb700;
         }
 
         .news-date {
             font-size: 0.9rem;
-            color: #007bff;
+            color: #4361ee;
             font-weight: 500;
             margin-bottom: 10px;
         }
@@ -142,8 +150,15 @@
             border-radius: 10px;
             padding: 25px;
             text-align: center;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            border: 1px solid #e9ecef;
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.1);
+            border: 1px solid #d1d5db;
+            transition: all 0.3s ease;
+        }
+
+        .faculty-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(255, 209, 102, 0.2);
+            border-color: #ffb700;
         }
 
         .faculty-name {
@@ -155,7 +170,7 @@
 
         .faculty-title {
             font-size: 0.95rem;
-            color: #007bff;
+            color: #4361ee;
             margin-bottom: 10px;
         }
 
@@ -174,13 +189,19 @@
             background: white;
             border-radius: 10px;
             padding: 25px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            border: 1px solid #e9ecef;
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.1);
+            border: 1px solid #d1d5db;
+            transition: all 0.3s ease;
+        }
+
+        .work-item:hover {
+            box-shadow: 0 8px 20px rgba(255, 209, 102, 0.2);
+            border-color: #ffb700;
         }
 
         .work-year {
             font-size: 0.9rem;
-            color: #007bff;
+            color: #4361ee;
             font-weight: 500;
             margin-bottom: 10px;
         }
@@ -200,7 +221,7 @@
         }
 
         .back-button {
-            background: #007bff;
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
             color: white;
             border: none;
             padding: 10px 20px;
@@ -214,7 +235,7 @@
         }
 
         .back-button:hover {
-            background: #0056b3;
+            background: linear-gradient(135deg, #ffd166 0%, #ffb700 100%);
             color: white;
             transform: translateY(-2px);
         }
@@ -358,21 +379,28 @@
                 </div>
                 @empty
                 <div class="faculty-card">
-                    <h4 class="faculty-name">ดร.สมชาย ใจดี</h4>
-                    <p class="faculty-title">อาจารย์</p>
-                    <p class="faculty-email">somchai@university.edu</p>
+                    <h4 class="faculty-name">ผศ.ดร.อุษณีย์ ภักดีตระกูลวงศ์</h4>
+                <p class="faculty-title">ประธานคณะ สาขาวิชา</p>
                 </div>
 
                 <div class="faculty-card">
-                    <h4 class="faculty-name">ผศ.สุรชัย พัฒนกิจ</h4>
-                    <p class="faculty-title">อาจารย์</p>
-                    <p class="faculty-email">surachai@university.edu</p>
+                    <h4 class="faculty-name">ผศ.ดร. วรเชษฐ์ อุทธา</h4>
+                    <p class="faculty-title">รองประธานคณะ (ประธานสาขา)</p>
                 </div>
 
                 <div class="faculty-card">
-                    <h4 class="faculty-name">ดร.มานพรรณ แสงอุทัย</h4>
-                    <p class="faculty-title">อาจารย์</p>
-                    <p class="faculty-email">kanokwan@university.edu</p>
+                    <h4 class="faculty-name">ผศ.สมเกียรติ ช่อเหมือน</h4>
+                    <p class="faculty-title">รองประธานฯ ฝ่ายนโยบายและแผน</p>
+                </div>
+
+                <div class="faculty-card">
+                    <h4 class="faculty-name">ผศ.นฤพล สุวรรณวิจิตร</h4>
+                    <p class="faculty-title">รองประธานฯ ฝ่ายประกันคุณภาพฯ</p>
+                </div>
+
+                <div class="faculty-card">
+                    <h4 class="faculty-name">อาจารย์ ดร.สุพิฌาย์ จันทร์เรือง</h4>
+                    <p class="faculty-title">รองประธานคณะ ฝ่ายกิจการนักศึกษา</p>
                 </div>
                 @endforelse
             </div>
@@ -390,19 +418,19 @@
                 <div class="work-item">
                     <div class="work-year">ปี 2024</div>
                     <h4 class="work-title">แอปพลิเคชันติดตามสุขภาพ</h4>
-                    <p class="work-description">แอปพลิเคชันสำหรับติดตามสุขภาพและการออกกำลังกายประจำวัน</p>
+                    <p class="work-description">นักศึกษาชั้นปีที่ 4 ได้พัฒนาแอปพลิเคชันติดตามสุขภาพสำหรับผู้สูงอายุ</p>
                 </div>
-
-                <div class="work-item">
-                    <div class="work-year">ปี 2024</div>
-                    <h4 class="work-title">ระบบจัดการคลังสินค้าอัจฉริยะ</h4>
-                    <p class="work-description">ระบบจัดการคลังสินค้าที่ใช้เทคโนโลยี IoT และ AI</p>
-                </div>
-
+                
                 <div class="work-item">
                     <div class="work-year">ปี 2023</div>
-                    <h4 class="work-title">แพลตฟอร์มเรียนออนไลน์แบบโต้ตอบ</h4>
-                    <p class="work-description">แพลตฟอร์มการเรียนออนไลน์ที่มีฟีเจอร์โต้ตอบแบบเรียลไทม์</p>
+                    <h4 class="work-title">ระบบจัดการห้องสมุดอัจฉริยะ</h4>
+                    <p class="work-description">โปรเจกต์จบชั้นปีที่ได้รับรางวัลชนะเลิศในการประกวดโครงงานวิศวกรรมซอฟต์แวร์</p>
+                </div>
+                
+                <div class="work-item">
+                    <div class="work-year">ปี 2023</div>
+                    <h4 class="work-title">แพลตฟอร์มเรียนออนไลน์</h4>
+                    <p class="work-description">แพลตฟอร์มการเรียนรู้ออนไลน์ที่พัฒนาขึ้นเพื่อสนับสนุนการศึกษาในโรงเรียนท้องถิ่น</p>
                 </div>
                 @endforelse
             </div>
