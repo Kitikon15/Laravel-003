@@ -1,64 +1,55 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\PublicController;
+use App\Http\Controllers\ApplicantController;
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\ProgramController;
-use App\Http\Controllers\Admin\AdminController;
 
-// Public routes
-Route::get('/', [PublicController::class, 'index']);
-Route::get('/test', [PublicController::class, 'index']);
-Route::get('/academic', [PublicController::class, 'academic'])->name('academic');
-Route::get('/curriculum', [PublicController::class, 'curriculum'])->name('curriculum');
-Route::get('/showcase', [PublicController::class, 'showcase'])->name('showcase');
+Route::get('/', function () {
+    return view('index');
+})->name('home');
 
-// Authentication (simple session based)
-Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
+Route::get('/admission', function () {
+    return view('admission');
+})->name('admission');
+
+Route::get('/system', [AuthController::class, 'showSystem'])->name('system');
+
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-// Program management (single program) - requires authentication
-Route::middleware('auth')->group(function () {
-	// show edit form for the single program
-	Route::get('program', [ProgramController::class, 'edit'])->name('program.edit');
-	// update the single program
-	Route::post('program', [ProgramController::class, 'update'])->name('program.update');
-	
-	// Admin routes
-	Route::prefix('admin')->name('admin.')->group(function () {
-		Route::get('/', [AdminController::class, 'dashboard'])->name('dashboard');
-		
-		// News routes
-		Route::get('/news', [AdminController::class, 'newsIndex'])->name('news.index');
-		Route::get('/news/create', [AdminController::class, 'newsCreate'])->name('news.create');
-		Route::post('/news', [AdminController::class, 'newsStore'])->name('news.store');
-		Route::get('/news/{news}/edit', [AdminController::class, 'newsEdit'])->name('news.edit');
-		Route::put('/news/{news}', [AdminController::class, 'newsUpdate'])->name('news.update');
-		Route::delete('/news/{news}', [AdminController::class, 'newsDestroy'])->name('news.destroy');
-		
-		// Videos routes
-		Route::get('/videos', [AdminController::class, 'videosIndex'])->name('videos.index');
-		Route::get('/videos/create', [AdminController::class, 'videosCreate'])->name('videos.create');
-		Route::post('/videos', [AdminController::class, 'videosStore'])->name('videos.store');
-		Route::get('/videos/{video}/edit', [AdminController::class, 'videosEdit'])->name('videos.edit');
-		Route::put('/videos/{video}', [AdminController::class, 'videosUpdate'])->name('videos.update');
-		Route::delete('/videos/{video}', [AdminController::class, 'videosDestroy'])->name('videos.destroy');
-		
-		// Achievements routes
-		Route::get('/achievements', [AdminController::class, 'achievementsIndex'])->name('achievements.index');
-		Route::get('/achievements/create', [AdminController::class, 'achievementsCreate'])->name('achievements.create');
-		Route::post('/achievements', [AdminController::class, 'achievementsStore'])->name('achievements.store');
-		Route::get('/achievements/{achievement}/edit', [AdminController::class, 'achievementsEdit'])->name('achievements.edit');
-		Route::put('/achievements/{achievement}', [AdminController::class, 'achievementsUpdate'])->name('achievements.update');
-		Route::delete('/achievements/{achievement}', [AdminController::class, 'achievementsDestroy'])->name('achievements.destroy');
-		
-		// Faculty routes
-		Route::get('/faculty', [AdminController::class, 'facultyIndex'])->name('faculty.index');
-		Route::get('/faculty/create', [AdminController::class, 'facultyCreate'])->name('faculty.create');
-		Route::post('/faculty', [AdminController::class, 'facultyStore'])->name('faculty.store');
-		Route::get('/faculty/{faculty}/edit', [AdminController::class, 'facultyEdit'])->name('faculty.edit');
-		Route::put('/faculty/{faculty}', [AdminController::class, 'facultyUpdate'])->name('faculty.update');
-		Route::delete('/faculty/{faculty}', [AdminController::class, 'facultyDestroy'])->name('faculty.destroy');
-	});
-});
+// Admin login routes
+Route::get('/admin/login', [AuthController::class, 'showAdminLogin'])->name('admin.login');
+Route::post('/admin/login', [AuthController::class, 'adminLogin'])->name('admin.login.post');
+Route::post('/admin/logout', [AuthController::class, 'adminLogout'])->name('admin.logout');
+
+// Demo route to show test credentials
+Route::get('/test-credentials', [AuthController::class, 'createTestCredentials'])->name('test.credentials');
+
+Route::get('/forgot', function () {
+    return view('forgot');
+})->name('forgot');
+
+Route::get('/web', function () {
+    return view('web');
+})->name('web');
+
+// Route สำหรับการส่งข้อมูลจากฟอร์ม
+Route::post('/register-applicant', [ApplicantController::class, 'store'])->name('register.applicant');
+
+Route::get('/registration/success', function () {
+    return view('registration_success');
+})->name('registration.success');
+
+// Admin routes (protected by middleware in a real application)
+Route::get('/admin', [AdminController::class, 'index'])->name('admin');
+Route::get('/admin/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
+Route::get('/admin/applicant/create', [AdminController::class, 'create'])->name('admin.applicant.create');
+Route::post('/admin/applicant', [AdminController::class, 'store'])->name('admin.applicant.store');
+Route::get('/admin/applicant/{id}/edit', [AdminController::class, 'edit'])->name('admin.applicant.edit');
+Route::put('/admin/applicant/{id}', [AdminController::class, 'update'])->name('admin.applicant.update');
+Route::get('/admin/applicant/{id}', [AdminController::class, 'show'])->name('admin.applicant.show');
+Route::post('/admin/applicant/{id}/update-image', [AdminController::class, 'updateImage'])->name('admin.applicant.update.image');
+Route::delete('/admin/applicant/{id}', [AdminController::class, 'destroy'])->name('admin.applicant.destroy');
+Route::get('/admin/export', [AdminController::class, 'export'])->name('admin.export');

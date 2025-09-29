@@ -1,441 +1,836 @@
+
 <!DOCTYPE html>
 <html lang="th">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ระบบประชาสัมพันธ์หลักสูตรวิศวกรรมซอฟต์แวร์</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>วิศวกรรมซอฟต์แวร์ - SCI NPRU</title>
     <style>
-        body {
-            font-family: 'Sarabun', sans-serif;
+        * {
             margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-title img {
+            height: 50px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .title {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #2c3e50;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .right-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .font-size-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .font-size-controls span {
+            font-size: 1.2em;
+            cursor: pointer;
+            padding: 5px 8px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            color: #3498db;
+        }
+
+        .font-size-controls span:hover {
+            background: #3498db;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .lang-flag {
+            font-size: 1.2em;
+            padding: 8px 12px;
+            background: #e74c3c;
+            color: white;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .apply-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .apply-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .banner-container {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .banner {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: block;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .banner:hover {
+            transform: scale(1.02);
+        }
+
+        .content-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .content-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .box {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .box h2 {
+            margin: 0 0 20px 0;
+            font-weight: 700;
+            font-size: 1.5em;
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95em;
+        }
+
+        .info-table td {
+            padding: 12px 8px;
+            vertical-align: top;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .info-table td:first-child {
+            width: 140px;
+            font-weight: 600;
+            color: #34495e;
+        }
+
+        .info-table td:last-child {
+            color: #555;
+        }
+
+        .download-btn {
+            margin-top: 25px;
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .career-list {
+            list-style: none;
             padding: 0;
         }
 
-        .top-header {
-            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
-            color: white;
+        .career-list li {
             padding: 8px 0;
-            font-size: 14px;
-        }
-
-        .hero-section {
-            background: linear-gradient(135deg, #4cc9f0 0%, #4361ee 100%);
-            color: white;
-            padding: 80px 0;
             position: relative;
+            padding-left: 25px;
+            color: #555;
         }
 
-        .hero-section::before {
-            /* show a computer icon inside a rounded badge */
-            content: '💻';
+        .career-list li:before {
+            content: "✓";
             position: absolute;
-            top: 24px;
-            right: 24px;
-            width: 96px;
-            height: 96px;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .slider {
+            width: 100%;
+            max-width: 1200px;
+            margin: 40px auto;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .slides {
             display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 48px;
-            background: rgba(255, 255, 255, 0.15);
-            border-radius: 12px;
-            color: rgba(255,255,255,0.95);
-            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.2);
+            transition: transform 1s ease;
         }
 
-        .hero-title {
-            font-size: 3.5rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            line-height: 1.2;
+        .slide {
+            min-width: 100%;
         }
 
-        .hero-subtitle {
-            font-size: 2rem;
-            font-weight: 300;
-            margin-bottom: 1rem;
-            opacity: 0.9;
+        .slide img {
+            width: 100%;
+            display: block;
         }
 
-        .hero-description {
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
-            opacity: 0.9;
+        .section {
+            max-width: 1400px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
         }
 
-        .btn-guide {
-            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
-            color: white;
-            border: none;
-            padding: 12px 30px;
-            border-radius: 25px;
-            font-weight: 500;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-        }
-
-        .btn-guide:hover {
-            background: linear-gradient(135deg, #ffd166 0%, #ffb700 100%);
-            color: #fff;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
-        }
-
-        .content-section {
-            padding: 60px 0;
-            background-color: #f0f2f5;
-        }
-
-        .section-title {
-            font-size: 2rem;
-            font-weight: 600;
+        .section h2 {
+            font-size: 2em;
+            margin-bottom: 40px;
             color: #2c3e50;
-            margin-bottom: 2rem;
             position: relative;
+            display: inline-block;
         }
 
-        .section-title::after {
+        .section h2:after {
             content: '';
             position: absolute;
             bottom: -10px;
-            left: 0;
+            left: 50%;
+            transform: translateX(-50%);
             width: 60px;
             height: 4px;
-            background: linear-gradient(90deg, #4cc9f0 0%, #4361ee 100%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             border-radius: 2px;
         }
 
-        .info-card {
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.1);
-            height: 100%;
-            border: 1px solid #d1d5db;
+        .section-alumni {
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
         }
 
-        .info-card:hover {
-            box-shadow: 0 8px 20px rgba(255, 209, 102, 0.2);
-            border-color: #ffb700;
-        }
-
-        .info-title {
-            font-size: 1.3rem;
-            font-weight: 600;
+        .section h2 {
+            font-size: 2em;
+            margin-bottom: 40px;
             color: #2c3e50;
-            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
         }
 
-        .info-item {
-            margin-bottom: 1rem;
-            font-size: 1rem;
-            line-height: 1.6;
+        .section h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
         }
 
-        .info-label {
-            font-weight: 600;
-            color: #2c3e50;
+        .teacher-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
         }
 
-        .info-value {
-            color: #4361ee;
-        }
-
-        /* News Cards */
-        .news-card {
-            background: white;
-            border-radius: 15px;
+        .teacher-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
             padding: 25px;
-            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.1);
-            height: 100%;
-            border: 1px solid #d1d5db;
-            border-left: 4px solid #4cc9f0;
             transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
         }
 
-        .news-card:hover {
-            box-shadow: 0 8px 20px rgba(255, 209, 102, 0.2);
-            border-left-color: #ffb700;
-            transform: translateY(-5px);
+        .teacher-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
         }
 
-        .news-title {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: #2c3e50;
-            margin-bottom: 10px;
-        }
-
-        .news-year {
-            font-size: 0.9rem;
-            color: #4361ee;
-            font-weight: 500;
-            margin-bottom: 12px;
-        }
-
-        .news-description {
-            font-size: 0.95rem;
-            color: #6c757d;
-            line-height: 1.6;
-            margin-bottom: 0;
-        }
-
-        /* Achievement Cards */
-        .achievement-card {
-            background: white;
-            border-radius: 15px;
-            padding: 25px;
-            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.1);
-            height: 100%;
-            border: 1px solid #d1d5db;
-            border-left: 4px solid #4361ee;
-            transition: all 0.3s ease;
-        }
-
-        .achievement-card:hover {
-            box-shadow: 0 8px 20px rgba(255, 209, 102, 0.2);
-            border-left-color: #ffb700;
-            transform: translateY(-5px);
-        }
-
-        .achievement-title {
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: #2c3e50;
-            margin-bottom: 12px;
-        }
-
-        .achievement-description {
-            font-size: 0.95rem;
-            color: #6c757d;
-            line-height: 1.6;
+        .teacher-card img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
             margin-bottom: 15px;
+            border: 4px solid #3498db;
+            transition: all 0.3s ease;
         }
 
-        .achievement-meta {
-            font-size: 0.9rem;
-            color: #4361ee;
-            font-weight: 500;
-            margin-bottom: 0;
+        .teacher-card:hover img {
+            transform: scale(1.1);
         }
 
-        /* Faculty Section Styles */
-        .faculty-grid {
+        .teacher-card p {
+            font-size: 0.9em;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .lab-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 25px;
             margin-bottom: 50px;
         }
-        
-        .faculty-card {
-            background: white;
-            border-radius: 10px;
-            padding: 25px;
-            text-align: center;
-            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.1);
-            border: 1px solid #d1d5db;
+
+        .lab-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            overflow: hidden;
             transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
         }
-        
-        .faculty-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(255, 209, 102, 0.2);
-            border-color: #ffb700;
+
+        .lab-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
         }
-        
-        .faculty-avatar {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
-            border-radius: 50%;
-            margin: 0 auto 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 2rem;
+
+        .lab-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
         }
-        
-        .faculty-name {
-            font-size: 1.1rem;
-            font-weight: 600;
+
+        .lab-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .lab-card-content {
+            padding: 20px;
+        }
+
+        .lab-card h3 {
+            font-size: 1em;
+            margin: 0;
             color: #2c3e50;
-            margin-bottom: 8px;
+            font-weight: 600;
+            line-height: 1.4;
         }
-        
-        .faculty-title {
-            font-size: 0.95rem;
-            color: #4361ee;
-            margin-bottom: 5px;
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 1500px;
+            /* ✅ กำหนดให้ไม่กว้างเกินไป */
+            aspect-ratio: 16 / 9;
+            /* ✅ แนวนอนมาตรฐาน */
+            margin: 40px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
         }
-        
-        .faculty-department {
-            font-size: 0.9rem;
-            color: #6c757d;
-            margin-bottom: 10px;
-        }
-        
-        .faculty-email {
-            font-size: 0.85rem;
-            color: #4361ee;
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
         }
 
         @media (max-width: 768px) {
-            .faculty-grid {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+
+            .right-section {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .content-row {
                 grid-template-columns: 1fr;
+            }
+
+            .teacher-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 20px;
+            }
+
+            .lab-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+
+            .section h2 {
+                font-size: 1.5em;
+            }
+
+            .video-container iframe {
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 280px) {
+            .teacher-grid {
+                grid-template-columns: 60px 60px;
+            }
+
+            .lab-grid {
+                grid-template-columns: 60px 60px;
+            }
+        }
+
+        footer a:hover {
+            transform: scale(1.05);
+        }
+
+        footer nav a:hover {
+            color: #007bff !important;
+        }
+
+        @media (max-width: 768px) {
+            footer>div:nth-child(2) {
+                grid-template-columns: 1fr !important;
+                gap: 20px !important;
+            }
+
+            footer>div:nth-child(3) {
+                flex-direction: column !important;
+                text-align: center !important;
             }
         }
     </style>
 </head>
 
 <body>
-    <div class="top-header">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-8">
-                    <span>ระบบประชาสัมพันธ์หลักสูตรวิศวกรรมซอฟต์แวร์</span>
+    <div class="header">
+        <div class="logo-title">
+            <img src="https://sc.npru.ac.th/sc_major/assets/images/app/logo.jpg" alt="SCI NPRU Logo" />
+            <div class="title">คณะวิทยาศาสตร์และเทคโนโลยี</div>
+        </div>
+        <div class="right-section">
+            <div class="font-size-controls">
+                ขนาดอักษร: <span onclick="adjustFontSize('small')">ก</span><span onclick="adjustFontSize('medium')">ก</span><span onclick="adjustFontSize('large')">ก</span>
+            </div>
+            <div class="lang-flag">TH</div>
+                <a href="{{ url('/admission') }}"
+                    style="background-color: #4285f4; color: white; padding: 12px 30px; border-radius: 6px; font-size: 16px; text-decoration: none; display: inline-block; transition: background-color 0.3s ease;">
+                    สมัครเรียน
+                </a>
+                <a href="{{ route('admin.login') }}"
+                    style="background-color: #dc3545; color: white; padding: 12px 20px; border-radius: 6px; font-size: 14px; text-decoration: none; display: inline-block; transition: background-color 0.3s ease;">
+                    Admin
+                </a>
+            </button>
+        </div>
+    </div>
+
+    <div class="banner-container">
+        <a href="https://pgm.npru.ac.th/se" target="_blank" rel="noopener noreferrer">
+            <img src="https://sc.npru.ac.th/sc_major/assets/images/major_cover/1693382011_2c0ee9d91d20a0202d5f.jpg" alt="วิศวกรรมซอฟต์แวร์" class="banner" />
+        </a>
+    </div>
+
+    <div class="content-wrapper">
+        <div class="content-row">
+            <div class="box">
+                <h2><i class="fas fa-info-circle"></i> ข้อมูลทั่วไป</h2>
+                <table class="info-table">
+                    <tr>
+                        <td>ชื่อปริญญา</td>
+                        <td>วิทยาศาสตรบัณฑิต (วิศวกรรมซอฟต์แวร์) วท.บ.</td>
+                    </tr>
+                    <tr>
+                        <td>ชื่อปริญญาอังกฤษ</td>
+                        <td>Bachelor of Science (Software Engineering) B.Sc.</td>
+                    </tr>
+                    <tr>
+                        <td>วิชาเอก</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>รูปแบบหลักสูตร</td>
+                        <td>ระดับปริญญาตรี หลักสูตร 4 ปี</td>
+                    </tr>
+                    <tr>
+                        <td>หน่วยกิต</td>
+                        <td>ไม่น้อยกว่า 128 หน่วยกิต</td>
+                    </tr>
+                    <tr>
+                        <td>ภาษาที่ใช้</td>
+                        <td>ไทย/Thai/泰สุ (Tàiyǔ)</td>
+                    </tr>
+                    <tr>
+                        <td>ค่าเรียน</td>
+                        <td>11,400 บาท/เทอม</td>
+                    </tr>
+                    <tr>
+                        <td>เพิ่มเติม</td>
+                        <td>หลักสูตรปรับปรุง พ.ศ.2564</td>
+                    </tr>
+                </table>
+                <a href="#" class="download-btn">
+                    <i class="fas fa-download"></i> ดาวน์โหลดรายละเอียด
+                </a>
+            </div>
+
+            <div class="box">
+                <h2><i class="fas fa-briefcase"></i> อาชีพหลังสำเร็จการศึกษา</h2>
+                <ul class="career-list">
+                    <li>เจ้าหน้าที่ตรวจสอบคุณภาพซอฟต์แวร์</li>
+                    <li>โปรแกรมเมอร์</li>
+                    <li>วิศวกรซอฟต์แวร์</li>
+                    <li>นักทดสอบระบบ</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="slider">
+            <div class="slides">
+                <div class="slide">
+                    <a href="https://pgm.npru.ac.th/se" target="_blank">
+                        <img src="https://sc.npru.ac.th/sc_major/assets/images/major_banner/1706695485_b727e1eb5ce5b9663f9d.jpg" alt="slide 1" />
+                    </a>
                 </div>
-                <div class="col-md-4 text-end">
-                    @auth
-                        <div class="d-flex gap-2 justify-content-end">
-                            <a href="{{ route('admin.dashboard') }}" class="auth-btn" style="background:linear-gradient(135deg, #28a745 0%, #20c997 100%);">
-                                <i class="fas fa-cog"></i> Admin
-                            </a>
-                            <form method="POST" action="{{ route('logout') }}" style="display:inline">
-                                @csrf
-                                <button class="auth-btn secondary" type="submit">Logout</button>
-                            </form>
-                        </div>
-                    @else
-                        <a class="auth-btn" href="{{ route('login') }}">Login</a>
-                    @endauth
+                <div class="slide">
+                    <a href="https://pgm.npru.ac.th/se" target="_blank">
+                        <img src="https://sc.npru.ac.th/sc_major/assets/images/major_banner/1716485181_0bfa33ce1d136a430a0a.png" alt="slide 2" />
+                    </a>
+                </div>
+                <div class="slide">
+                    <a href="https://pgm.npru.ac.th/se" target="_blank">
+                        <img src="https://sc.npru.ac.th/sc_major/assets/images/major_banner/1706669700_7778ac4e41f62ef3b31c.jpg" alt="slide 3" />
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><i class="fas fa-chalkboard-teacher"></i> อาจารย์ประจำหลักสูตร</h2>
+            <div class="teacher-grid">
+                <div class="teacher-card">
+                    <img src="https://sc.npru.ac.th/sc_major/assets/images/lecturer/1706694016_43d4f45dca2d4f9011a4.jpg" alt="ผศ.ดร.อุษณีย์ ภักดีศระกุลวงศ์" />
+                    <p><strong>ผศ.ดร.อุษณีย์ ภักดีศระกุลวงศ์</strong><br>ประธาน สาขาวิชา</p>
+                </div>
+                <div class="teacher-card">
+                    <img src="https://sc.npru.ac.th/sc_major/assets/images/lecturer/1706693986_c5a3e8541b6f087048fa.jpg" alt="ผศ.ดร. วรเชษฐ์ อุทิassa" />
+                    <p><strong>ผศ.ดร. วรเชษฐ์ อุทิassa</strong><br>รองประธานสาขา (ประธานสาขา)</p>
+                </div>
+                <div class="teacher-card">
+                    <img src="https://sc.npru.ac.th/sc_major/assets/images/lecturer/1706694064_e094c4d933ac0ed7cd03.jpg" alt="ผศ.สมเกียรติ ซ่อนเหลื่อม" />
+                    <p><strong>ผศ.สมเกียรติ ซ่อนเหลื่อม</strong><br>รองประธานฯ ฝ่ายนโยบายและแผน</p>
+                </div>
+                <div class="teacher-card">
+                    <img src="https://sc.npru.ac.th/sc_major/assets/images/lecturer/1716485261_38d6e57b8d63fe377d25.jpg" alt="ผศ.นฤพล สุวรรณวิจิตร" />
+                    <p><strong>ผศ.นฤพล สุวรรณวิจิตร</strong><br>รองประธานฯ ฝ่ายประกันคุณภาพฯ</p>
+                </div>
+                <div class="teacher-card">
+                    <img src="https://sc.npru.ac.th/sc_major/assets/images/lecturer/1706694139_d6a2ba899f7470f5fd45.png" alt="อาจารย์ ดร.สุพิลาภ์ จันทร์เรือง" />
+                    <p><strong>อาจารย์ ดร.สุพิลาภ์ จันทร์เรือง</strong><br>รองประธานฯ ฝ่ายกิจการนักศึกษา</p>
+                </div>
+            </div>
+
+            <h2><i class="fas fa-user-tie"></i> อาจารย์พิเศษและนักวิจัย</h2>
+            <div class="teacher-grid">
+                <div class="teacher-card">
+                    <img src="https://sc.npru.ac.th/sc_major/assets/images/lecturer/1706697016_17296e0d4cca0c92558f.jpg" alt="อาจารย์สมหมาย กรังพานิช" />
+                    <p><strong>อาจารย์สมหมาย กรังพานิช</strong><br>กรรมการผู้จัดการ บริษัท ที เอ็น ที โซลูชั่น จำกัด</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><i class="fas fa-flask"></i> ห้องปฏิบัติการ</h2>
+            <div class="lab-grid">
+                <div class="lab-card">
+                    <img src="https://sc.npru.ac.th/sc_major/assets/images/laboratory/1706695830_4cfc50904539177efe52.jpg" alt="อาคารปฏิบัติการคอมพิวเตอร์ มหาวิทยาลัยราชภัฏนครปฐม" />
+                    <div class="lab-card-content">
+                        <h3>อาคารปฏิบัติการคอมพิวเตอร์ มหาวิทยาลัยราชภัฏนครปฐม</h3>
+                    </div>
+                </div>
+                <div class="lab-card">
+                    <img src="https://sc.npru.ac.th/sc_major/assets/images/laboratory/1706696144_9c9da38b4de6b2f98859.jpg" alt="ห้องปฏิบัติการคอมพิวเตอร์ C408" />
+                    <div class="lab-card-content">
+                        <h3>ห้องปฏิบัติการคอมพิวเตอร์ C408</h3>
+                    </div>
+                </div>
+                <div class="lab-card">
+                    <img src="https://sc.npru.ac.th/sc_major/assets/images/laboratory/1706696156_5feb9ba120f4489dd75b.jpg" alt="ห้องปฏิบัติการคอมพิวเตอร์ C409" />
+                    <div class="lab-card-content">
+                        <h3>ห้องปฏิบัติการคอมพิวเตอร์ C409</h3>
+                    </div>
+                </div>
+                <div class="lab-card">
+                    <img src="https://sc.npru.ac.th/sc_major/assets/images/laboratory/1706696068_17458c1c1b0af86cf5b1.jpg" alt="อาคารปฏิบัติการคอมพิวเตอร์ มหาวิทยาลัยราชภัฏนครปฐม" />
+                    <div class="lab-card-content">
+                        <h3>อาคารปฏิบัติการคอมพิวเตอร์ มหาวิทยาลัยราชภัฏนครปฐม</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><i class="fas fa-video"></i> วิดีโอแนะนำสาขา</h2>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/jXyZb58_eMo" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><i class="fas fa-star"></i> กิจกรรมเด่น</h2>
+            <div class="lab-grid">
+                <div class="lab-card">
+                    <img src="https://sc.npru.ac.th/sc_major/assets/images/activity/1717372516_c7f4c286dd3fea87e017.jpg" alt="พักผ่อนหย่อนใจ" />
+                    <div class="lab-card-content">
+                        <h3>พักผ่อนหย่อนใจ</h3>
+                    </div>
+                </div>
+                <div class="lab-card">
+                    <img src="https://sc.npru.ac.th/sc_major/assets/images/activity/1717372783_1bebfdb263427d406bf4.jpg" alt="ทานไอติมคลายร้อน" />
+                    <div class="lab-card-content">
+                        <h3>ทานไอติมคลายร้อน</h3>
+                    </div>
+                </div>
+                <div class="lab-card">
+                    <img src="https://sc.npru.ac.th/sc_major/assets/images/activity/1718085446_fe7aac7f8c0b2b2a7dcb.jpg" alt="ตรวจประกันคุณภาพการศึกษาภายใน ระดับหลักสูตร 2566" />
+                    <div class="lab-card-content">
+                        <h3>ตรวจประกันคุณภาพการศึกษาภายใน ระดับหลักสูตร 2566</h3>
+                    </div>
+                </div>
+                <div class="lab-card">
+                    <img src="https://sc.npru.ac.th/sc_major/assets/images/activity/1718085289_aad2e4743b4d5a1323d8.jpg" alt="เตรียมความพร้อม 2567" />
+                    <div class="lab-card-content">
+                        <h3>เตรียมความพร้อม 2567</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2><i class="fas fa-trophy"></i> ผลงานนักศึกษา</h2>
+            <div class="lab-grid">
+                <div class="lab-card">
+                    <img src="https://sc.npru.ac.th/sc_major/assets/images/working/1706703910_f7b7ef037305b57dec1a.png" alt="เอกชัย และศักดิ์กริน 2565" />
+                    <div class="lab-card-content">
+                        <h3>เอกชัย และศักดิ์กริน 2565</h3>
+                    </div>
+                </div>
+                <div class="lab-card">
+                    <img src="https://sc.npru.ac.th/sc_major/assets/images/working/1706695980_b1a0de835162fffb433f.jpg" alt="งานประชุมวิชาการระดับชาติ ครั้งที่ 15 มหาวิยทาลัยราชภัฏนครปฐม" />
+                    <div class="lab-card-content">
+                        <h3>งานประชุมวิชาการระดับชาติ ครั้งที่ 15 มหาวิยทาลัยราชภัฏนครปฐม</h3>
+                    </div>
+                </div>
+                <div class="lab-card">
+                    <img src="https://sc.npru.ac.th/sc_major/assets/images/working/1706703942_7bb521a333709de8a562.png" alt="นับเนยและกฤษณะ 2566" />
+                    <div class="lab-card-content">
+                        <h3>นับเนยและกฤษณะ 2566</h3>
+                    </div>
+                </div>
+                <div class="lab-card">
+                    <img src="https://sc.npru.ac.th/sc_major/assets/images/working/1706703920_10cfa7f0e24d4277853b.png" alt="ดาวปี 2563" />
+                    <div class="lab-card-content">
+                        <h3>ดาวปี 2563</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-alumni">
+            <h2><i class="fas fa-users"></i> ศิษย์เก่า</h2>
+            <div class="lab-grid">
+                <div class="lab-card">
+                    <img src="https://sc.npru.ac.th/sc_major/assets/images/activity/1718085646_22810071087faddb8e90.png" alt="วิทยากรโครงการเสริมสร้างสมรรถนะนักเรียนที่มีศักยภาพปฏิบัติดีด้านวิศวกรรมซอฟต์แวร์ กิจกรรมที่ 4 อบรมขั้นที่ 1-4 การ" />
+                    <div class="lab-card-content">
+                        <h3>วิทยากรโครงการเสริมสร้างสมรรถนะนักเรียนที่มีศักยภาพปฏิบัติดี</h3>
+                    </div>
+                </div>
+                <div class="lab-card">
+                    <img src="https://sc.npru.ac.th/sc_major/assets/images/activity/1706696727_979a1db33b2534678fe5.jpg" alt="ศิษย์เก่าเข้าร่วมโครงการปฐมนิเทศ" />
+                    <div class="lab-card-content">
+                        <h3>ศิษย์เก่าเข้าร่วมโครงการปฐมนิเทศ</h3>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <section class="hero-section">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-8">
-                    <h1 class="hero-title">{{ $program->program_name_th ?? 'ยังไม่ได้ตั้งค่าหลักสูตร' }}</h1>
-                    <h2 class="hero-subtitle">{{ $program->program_name_en ?? '' }}</h2>
-                    <p class="hero-description">
-                        หลักสูตรวิศวกรรมซอฟต์แวร์ สาขาวิชาวิศวกรรมซอฟต์แวร์
-                    </p>
-                    <div style="display:flex;gap:10px;flex-wrap:wrap">
-                        <a href="{{ route('curriculum') }}" class="btn btn-guide">คู่มือหลักสูตร</a>
-                        <a href="{{ route('academic') }}" class="btn btn-guide">หน้าวิชาการ</a>
-                        <a href="{{ route('showcase') }}" class="btn btn-guide">อาจารย์และผลงาน</a>
-                        @auth
-                            <a href="{{ route('program.edit') }}" class="btn btn-guide">แก้ไขหลักสูตร</a>
-                        @endauth
-                    </div>
-                    @if(isset($updatedAt))
-                        <div style="margin-top:12px;color:rgba(255,255,255,0.9)">อัปเดตล่าสุด: {{ $updatedAt->format('Y-m-d H:i') }}</div>
-                    @endif
-                </div>
+    <footer style="background-color: #f8f9fa; border-top: 1px solid #e9ecef; margin-top: 60px;">
+        <div style="background-color: #e9ecef; padding: 30px 0; text-align: center;">
+            <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                <a href="#" style="width: 60px; height: 60px; border-radius: 50%; background-color: #4267B2; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; font-size: 24px; transition: transform 0.3s ease;">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" style="width: 60px; height: 60px; border-radius: 50%; background-color: #FF0000; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; font-size: 24px; transition: transform 0.3s ease;">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="#" style="width: 60px; height: 60px; border-radius: 50%; background-color: #333; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; font-size: 24px; transition: transform 0.3s ease;">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="#" style="width: 60px; height: 60px; border-radius: 50%; background-color: #17a2b8; display: flex; align-items: center; justify-content: center; text-decoration: none; color: white; font-size: 24px; transition: transform 0.3s ease;">
+                    <i class="fas fa-envelope"></i>
+                </a>
             </div>
         </div>
-    </section>
-
-    <section class="content-section">
-        <div class="container">
-            <h2 class="section-title">ภาพรวมหลักสูตร</h2>
-
-            <div class="row g-4">
-                <div class="col-lg-6">
-                    <div class="info-card">
-                        <h3 class="info-title">ข้อมูลหลักสูตร</h3>
-
-                        <div class="info-item">
-                            <span class="info-label">ชื่อปริญญา (ไทย):</span>
-                            <span class="info-value">{{ $program->degree_th ?? '-' }}</span>
-                        </div>
-
-                        <div class="info-item">
-                            <span class="info-label">ชื่อปริญญา (อังกฤษ):</span>
-                            <span class="info-value">{{ $program->degree_en ?? '-' }}</span>
-                        </div>
-
-                        <div class="info-item">
-                            <span class="info-label">จำนวนหน่วยกิตที่ต้องเรียน:</span>
-                            <span class="info-value">{{ $program->credits_required ?? '-' }}</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-6">
-                    <div class="info-card">
-                        <h3 class="info-title">รายละเอียดการศึกษา</h3>
-
-                        <div class="info-item">
-                            <span class="info-label">ภาษาที่ใช้ในการสอน:</span>
-                            <span class="info-value">{{ $program->language_th ?? '-' }}</span>
-                        </div>
-
-                        <div class="info-item">
-                            <span class="info-label">ค่าลงทะเบียนต่อปี:</span>
-                            <span class="info-value">{{ ($program && $program->tuition_fee) ? number_format($program->tuition_fee) . ' บาท' : '-' }}</span>
-                        </div>
-
-                        <div class="info-item">
-                            <span class="info-label">หลักสูตรปี:</span>
-                            <span class="info-value">{{ $program->curriculum_year ?? '-' }}</span>
-                        </div>
-                    </div>
-                </div>
+        <div style="max-width: 1400px; margin: 0 auto; padding: 40px 20px; display: grid; grid-template-columns: 250px 1fr; gap: 40px; align-items: start;">
+            <div>
+                <nav style="display: flex; flex-direction: column; gap: 12px;">
+                    <a href="#" style="display: flex; align-items: center; color: #6c757d; text-decoration: none; font-size: 14px; padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.05); transition: color 0.3s ease;">
+                        <span style="color: #007bff; margin-right: 8px;">◆</span> หน้าหลัก
+                    </a>
+                    <a href="#" style="display: flex; align-items: center; color: #6c757d; text-decoration: none; font-size: 14px; padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.05); transition: color 0.3s ease;">
+                        <span style="color: #007bff; margin-right: 8px;">◆</span> เว็บไซต์คณะ
+                    </a>
+                    <a href="#" style="display: flex; align-items: center; color: #6c757d; text-decoration: none; font-size: 14px; padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.05); transition: color 0.3s ease;">
+                        <span style="color: #007bff; margin-right: 8px;">◆</span> เว็บไซต์มหาวิทยาลัย
+                    </a>
+                    <a href="#" style="display: flex; align-items: center; color: #6c757d; text-decoration: none; font-size: 14px; padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.05); transition: color 0.3s ease;">
+                        <span style="color: #007bff; margin-right: 8px;">◆</span> ส่วนอำนวยการระบบ
+                    </a>
+                </nav>
+            </div>
+            <div style="text-align: center; padding: 60px 20px;">
+                <h2 style="font-size: 24px; color: #333; margin-bottom: 15px; font-weight: normal;">
+                    มุ่งสู่อนาคตของชุมชน...
+                </h2>
+                <p style="color: #6c757d; margin-bottom: 30px; font-size: 16px;">
+                    เลือกสาขาที่ชอบ สำนวยชีวิตใช่
+                </p>
+                <a href="{{ url('/admission') }}"
+                    style="background-color: #4285f4; color: white; padding: 12px 30px; border-radius: 6px; font-size: 16px; text-decoration: none; display: inline-block; transition: background-color 0.3s ease;">
+                    สมัครเรียน
+                </a>
             </div>
 
-            <!-- Faculty Section -->
-            <div class="mt-5">
-                 <h2 class="section-title">อาจารย์ผู้สอน</h2>
-            <div class="faculty-grid">
-                @forelse($faculties as $faculty)
-                <div class="faculty-card">
-                    <h4 class="faculty-name">{{ $faculty->name_th }}</h4>
-                    <p class="faculty-title">{{ $faculty->title_th }}</p>
-                    @if($faculty->email)
-                        <p class="faculty-email">{{ $faculty->email }}</p>
-                    @endif
+            <!-- Copyright Footer -->
+            <div style="background-color: white; padding: 20px; border-top: 1px solid #e9ecef; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                <div style="font-size: 12px; color: #6c757d;">
+                    © 2024 Faculty of Science and Technology ◆ Nakhon Pathom Rajabhat University<br>
+                    Powered by Shaoransoft Developer
                 </div>
-                @empty
-                <div class="faculty-card">
-                    <h4 class="faculty-name">ผศ.ดร.อุษณีย์ ภักดีตระกูลวงศ์</h4>
-                <p class="faculty-title">ประธานคณะ สาขาวิชา</p>
+                <div style="display: flex; gap: 8px;">
+                    <a href="#" style="width: 24px; height: 24px; background-color: #4267B2; border-radius: 3px; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; font-size: 12px;">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" style="width: 24px; height: 24px; background-color: #333; border-radius: 3px; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; font-size: 12px;">
+                        <i class="fab fa-github"></i>
+                    </a>
                 </div>
+    </footer>
 
-                <div class="faculty-card">
-                    <h4 class="faculty-name">ผศ.ดร. วรเชษฐ์ อุทธา</h4>
-                    <p class="faculty-title">รองประธานคณะ (ประธานสาขา)</p>
-                </div>
+    <script>
+        let currentIndex = 0;
+        const slides = document.querySelector('.slides');
+        const totalSlides = document.querySelectorAll('.slide').length;
 
-                <div class="faculty-card">
-                    <h4 class="faculty-name">ผศ.สมเกียรติ ช่อเหมือน</h4>
-                    <p class="faculty-title">รองประธานฯ ฝ่ายนโยบายและแผน</p>
-                </div>
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            slides.style.transform = `translateX(-${currentIndex * 100}%)`;
+        }
 
-                <div class="faculty-card">
-                    <h4 class="faculty-name">ผศ.นฤพล สุวรรณวิจิตร</h4>
-                    <p class="faculty-title">รองประธานฯ ฝ่ายประกันคุณภาพฯ</p>
-                </div>
+        function adjustFontSize(size) {
+            const body = document.body;
+            body.classList.remove('font-small', 'font-medium', 'font-large');
 
-                <div class="faculty-card">
-                    <h4 class="faculty-name">อาจารย์ ดร.สุพิฌาย์ จันทร์เรือง</h4>
-                    <p class="faculty-title">รองประธานคณะ ฝ่ายกิจการนักศึกษา</p>
-                </div>
-                @endforelse
-            </div>
-            </div>
-        </div>
-    </section>
+            switch (size) {
+                case 'small':
+                    body.style.fontSize = '14px';
+                    break;
+                case 'medium':
+                    body.style.fontSize = '16px';
+                    break;
+                case 'large':
+                    body.style.fontSize = '18px';
+                    break;
+            }
+        }
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+        // Auto-slide functionality
+        setInterval(nextSlide, 4000);
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
 </body>
 
 </html>
