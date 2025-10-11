@@ -745,50 +745,6 @@
                 </a>
             </div>
         </div>
-        <div style="max-width: 1400px; margin: 0 auto; padding: 40px 20px; display: grid; grid-template-columns: 250px 1fr; gap: 40px; align-items: start;">
-            <div>
-                <nav style="display: flex; flex-direction: column; gap: 12px;">
-                    <a href="#" style="display: flex; align-items: center; color: #6c757d; text-decoration: none; font-size: 14px; padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.05); transition: color 0.3s ease;">
-                        <span style="color: #007bff; margin-right: 8px;">◆</span> หน้าหลัก
-                    </a>
-                    <a href="#" style="display: flex; align-items: center; color: #6c757d; text-decoration: none; font-size: 14px; padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.05); transition: color 0.3s ease;">
-                        <span style="color: #007bff; margin-right: 8px;">◆</span> เว็บไซต์คณะ
-                    </a>
-                    <a href="#" style="display: flex; align-items: center; color: #6c757d; text-decoration: none; font-size: 14px; padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.05); transition: color 0.3s ease;">
-                        <span style="color: #007bff; margin-right: 8px;">◆</span> เว็บไซต์มหาวิทยาลัย
-                    </a>
-                    <a href="#" style="display: flex; align-items: center; color: #6c757d; text-decoration: none; font-size: 14px; padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.05); transition: color 0.3s ease;">
-                        <span style="color: #007bff; margin-right: 8px;">◆</span> ส่วนอำนวยการระบบ
-                    </a>
-                </nav>
-            </div>
-            <div style="text-align: center; padding: 60px 20px;">
-                <h2 style="font-size: 24px; color: #333; margin-bottom: 15px; font-weight: normal;">
-                    มุ่งสู่อนาคตของชุมชน...
-                </h2>
-                <p style="color: #6c757d; margin-bottom: 30px; font-size: 16px;">
-                    เลือกสาขาที่ชอบ สำนวยชีวิตใช่
-                </p>
-                <a href="{{ url('/admission') }}"
-                    style="background-color: #4285f4; color: white; padding: 12px 30px; border-radius: 6px; font-size: 16px; text-decoration: none; display: inline-block; transition: background-color 0.3s ease;">
-                    สมัครเรียน
-                </a>
-            </div>
-
-            <!-- Copyright Footer -->
-            <div style="background-color: white; padding: 20px; border-top: 1px solid #e9ecef; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
-                <div style="font-size: 12px; color: #6c757d;">
-                    © 2024 Faculty of Science and Technology ◆ Nakhon Pathom Rajabhat University<br>
-                    Powered by Shaoransoft Developer
-                </div>
-                <div style="display: flex; gap: 8px;">
-                    <a href="#" style="width: 24px; height: 24px; background-color: #4267B2; border-radius: 3px; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; font-size: 12px;">
-                        <i class="fab fa-facebook-f"></i>
-                    </a>
-                    <a href="#" style="width: 24px; height: 24px; background-color: #333; border-radius: 3px; display: flex; align-items: center; justify-content: center; color: white; text-decoration: none; font-size: 12px;">
-                        <i class="fab fa-github"></i>
-                    </a>
-                </div>
     </footer>
 
     <script>

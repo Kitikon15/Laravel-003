@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="th">
 
@@ -7,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admission - NPRU</title>
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <style>
         .text-outline {
             color: white;
@@ -36,9 +36,22 @@
         <aside class="w-64 bg-gray-700 min-h-screen">
             <div class="p-4">
                 <h2 class="text-white font-bold mb-4">เมนูหลัก</h2>
+                @if(Session::has('applicant_logged_in'))
+                    <div class="bg-green-600 text-white p-3 rounded mb-4">
+                        <p class="text-sm">ยินดีต้อนรับ</p>
+                        <p class="font-semibold">{{ Session::get('applicant_name', 'ผู้ใช้') }}</p>
+                    </div>
+                @endif
                 <nav class="space-y-2">
-                    <a href="{{ url('/system') }}" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">ลงทะเบียนการไว้ระบบ</a>
-                    <a href="{{ url('/login')}}" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">เข้าสู่ระบบ</a>
+                    @if(Session::has('applicant_logged_in'))
+                        <form action="{{ route('logout') }}" method="POST" class="block">
+                            @csrf
+                            <button type="submit" class="w-full text-left text-white hover:bg-gray-600 px-3 py-2 rounded">ออกจากระบบ</button>
+                        </form>
+                    @else
+                        <a href="{{ url('/system') }}" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">ลงทะเบียนการไว้ระบบ</a>
+                        <a href="{{ url('/login')}}" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">เข้าสู่ระบบ</a>
+                    @endif
                     <a href="{{ route('admin.login') }}" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">ระบบจัดการ (Admin)</a>
                     <a href="#" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">สาขาและจำนวนที่รับสมัคร</a>
                     <a href="#" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">ตอบคำถาม</a>
