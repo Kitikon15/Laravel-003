@@ -124,6 +124,18 @@
                 <a href="{{ url('/') }}" class="text-indigo-600 hover:text-indigo-500 text-sm font-medium">
                     <i class="fas fa-arrow-left mr-1"></i>กลับไปหน้าหลัก
                 </a>
+                
+                <!-- Admin Credentials -->
+                <div class="mt-6 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <h3 class="text-sm font-semibold text-blue-800 mb-2">
+                        <i class="fas fa-info-circle mr-1"></i>ข้อมูลเข้าสู่ระบบสำหรับผู้ดูแลระบบ
+                    </h3>
+                    <div class="text-xs text-blue-700 space-y-1">
+                        <p><span class="font-medium">ชื่อผู้ใช้:</span> admin@example.com</p>
+                        <p><span class="font-medium">รหัสผ่าน:</span> admin</p>
+                    </div>
+                </div>
+                
                 <div class="mt-4 pt-4 border-t border-gray-200">
                     <p class="text-xs text-gray-500">
                         ระบบงานรับสมัคร NPRU &copy; 2025

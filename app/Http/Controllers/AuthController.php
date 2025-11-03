@@ -88,8 +88,8 @@ class AuthController extends Controller
         ]);
 
         // Updated credentials as requested
-        $validUsername = 'kitikon15';
-        $validPassword = 'kit15';
+        $validUsername = 'admin@example.com';
+        $validPassword = 'admin';
         
         if ($request->username !== $validUsername || $request->password !== $validPassword) {
             return back()->withErrors([
@@ -119,7 +119,7 @@ class AuthController extends Controller
     public function adminLogout()
     {
         Session::forget(['admin_logged_in', 'admin_name']);
-        return redirect()->route('admin.login')->with('success', 'ออกจากระบบผู้ดูแลเรียบร้อยแล้ว');
+        return redirect()->to('/')->with('success', 'ออกจากระบบผู้ดูแลเรียบร้อยแล้ว');
     }
 
     /**

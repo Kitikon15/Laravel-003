@@ -125,6 +125,14 @@
                     <i class="fas fa-tachometer-alt"></i>
                     <span class="sidebar-text">แดชบอร์ด</span>
                 </a>
+                <a href="{{ route('admin.homepage') }}" class="sidebar-item flex items-center space-x-3 p-3 rounded-lg text-gray-300 hover:bg-gray-700 mb-2">
+                    <i class="fas fa-home"></i>
+                    <span class="sidebar-text">หน้าแรก</span>
+                </a>
+                <a href="{{ route('admin.posts') }}" class="sidebar-item flex items-center space-x-3 p-3 rounded-lg text-gray-300 hover:bg-gray-700 mb-2">
+                    <i class="fas fa-newspaper"></i>
+                    <span class="sidebar-text">ข่าวประชาสัมพันธ์</span>
+                </a>
                 <a href="{{ route('admin') }}" class="sidebar-item flex items-center space-x-3 p-3 rounded-lg bg-purple-600 hover:bg-gray-800 text-white mb-2">
                     <i class="fas fa-users"></i>
                     <span class="sidebar-text">จัดการผู้สมัคร</span>

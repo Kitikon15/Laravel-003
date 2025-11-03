@@ -49,8 +49,6 @@
                             <button type="submit" class="w-full text-left text-white hover:bg-gray-600 px-3 py-2 rounded">ออกจากระบบ</button>
                         </form>
                     @else
-                        <a href="{{ url('/system') }}" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">ลงทะเบียนการไว้ระบบ</a>
-                        <a href="{{ url('/login')}}" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">เข้าสู่ระบบ</a>
                     @endif
                     <a href="{{ route('admin.login') }}" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">ระบบจัดการ (Admin)</a>
                     <a href="#" class="block text-white hover:bg-gray-600 px-3 py-2 rounded">สาขาและจำนวนที่รับสมัคร</a>
@@ -66,54 +64,52 @@
                 <h2 class="text-2xl font-bold text-gray-800 mb-6">ข่าวประชาสัมพันธ์</h2>
 
                 <div class="space-y-8">
-                    <div class="border-b pb-6">
-                        <h3 class="text-lg font-semibold text-blue-600 mb-4">
-                            <span class="underline">1. รับสมัครนักศึกษาระดับปริญญาตรี ภาคปกติ ปีการศึกษา 2569 (รอบที่ 1)</span>
-                            <span class="text-red-600">(ด่วนที่สุด)</span>
-                        </h3>
-                        <div class="rounded-lg p-6 text-white relative overflow-hidden">
+                    @forelse($posts ?? [] as $index => $post)
+                    <div class="bg-white rounded-lg shadow-md p-6 border-l-4 border-blue-500 hover:shadow-lg transition-shadow duration-300">
+                        <div class="flex justify-between items-start">
                             <div>
-                                <img src="https://news.npru.ac.th/userfiles/ACADEMIC/%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%2069/ban%2069%20%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%201.png"
-                                    alt="NPRU Admission 69"
-                                    class="w-full h-auto rounded">
+                                <h3 class="text-lg font-bold text-gray-800 mb-2 flex items-center">
+                                    <span class="bg-blue-100 text-blue-800 rounded-full w-8 h-8 flex items-center justify-center mr-3">{{ $index + 1 }}</span>
+                                    {{ $post->title }}
+                                </h3>
+                                @if($index === 0)
+                                    <span class="inline-block bg-red-100 text-red-800 text-xs px-2 py-1 rounded-full mb-3">
+                                        ด่วนที่สุด
+                                    </span>
+                                @endif
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                <i class="fas fa-calendar-alt mr-1"></i>
+                                {{ $post->created_at->format('j M Y') }}
                             </div>
                         </div>
-                        <div class="mt-2 text-sm text-gray-600">
-                            ประกาศโดย: <span class="text-blue-600">academic.new </span> วันที่ประกาศ: 5 สิงหาคม 2568
+                        <div class="mt-4 text-gray-700">
+                            <p class="whitespace-pre-line">{{ $post->content }}</p>
                         </div>
-                    </div>
-                    <div class="border-b pb-6">
-                        <h3 class="text-lg font-semibold text-blue-600 mb-4">
-                            <span class="underline">2. รับสมัครนักศึกษาระดับปริญญาตรี ภาคศ.พป. ปีการศึกษา 2569 (รอบที่ 1)</span>
-                        </h3>
-                        <h3 class="text-lg font-semibold text-blue-600 mb-4"></h3>
-                        <div class="rounded-lg p-6 text-white relative overflow-hidden">
-                            <div>
-                                <img src="https://news.npru.ac.th/userfiles/ACADEMIC/%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%2069/ban%2069%20%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%20%282%29.png"
-                                    alt="NPRU Admission 69"
-                                    class="w-full h-auto rounded">
+                        <div class="mt-4 pt-4 border-t border-gray-200 flex justify-between items-center">
+                            <div class="text-sm text-gray-600 flex items-center">
+                                <i class="fas fa-user mr-2 text-blue-500"></i>
+                                ผู้ดูแลระบบ
+                            </div>
+                            <div class="flex space-x-2">
+                                <a href="{{ route('admin.posts.edit', $post->id) }}" class="text-blue-600 hover:text-blue-800 text-sm flex items-center">
+                                    <i class="fas fa-edit mr-1"></i> แก้ไข
+                                </a>
                             </div>
                         </div>
-                        <div class="mt-2 text-sm text-gray-600">
-                            ประกาศโดย: <span class="text-blue-600">academic.new </span>วันที่ประกาศ 8 สิงหาคม 2568
-                        </div>
                     </div>
-                    <div class="border-b pb-6">
-                        <h3 class="text-lg font-semibold text-blue-600 mb-4">
-                            <span class="underline">3. รับสมัครนักศึกษาระดับปริญญาพิเศษศึกษา ภาคปกติ ประจำภาคเรียนที่ 2 ปีการศึกษา 2568</span>
-                        </h3>
-                        <h3 class="text-lg font-semibold text-blue-600 mb-4"></h3>
-                        <div class="rounded-lg p-6 text-white relative overflow-hidden">
-                            <div>
-                                <img src="https://news.npru.ac.th/userfiles/ACADEMIC/%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%20%E0%B8%9B%E0%B8%B558/%E0%B8%AA%E0%B8%B3%E0%B9%80%E0%B8%99%E0%B8%B2%E0%B8%82%E0%B8%AD%E0%B8%87%20%E0%B8%AA%E0%B8%B3%E0%B9%80%E0%B8%99%E0%B8%B2%E0%B8%82%E0%B8%AD%E0%B8%87%20ban%20%E0%B8%AA%E0%B8%A1%E0%B8%B1%E0%B8%84%E0%B8%A3%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%99%20%281%29.png"
-                                    alt="NPRU Admission 69"
-                                    class="w-full h-auto rounded">
-                            </div>
-                        </div>
-                        <div class="mt-2 text-sm text-gray-600">
-                            ประกาศโดย: <span class="text-blue-600">academic.new </span>วันที่ประกาศ 12 มีนาคม 2568
-                        </div>
+                    @empty
+                    <div class="text-center py-12 bg-gray-50 rounded-lg">
+                        <i class="fas fa-newspaper text-5xl text-gray-300 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-700 mb-2">ไม่มีข่าวประชาสัมพันธ์</h3>
+                        <p class="text-gray-500 mb-4">ยังไม่มีข่าวหรือประกาศใหม่ในขณะนี้</p>
+                        @if(session('admin_logged_in'))
+                        <a href="{{ route('admin.posts.create') }}" class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                            <i class="fas fa-plus mr-2"></i> เพิ่มข่าวใหม่
+                        </a>
+                        @endif
                     </div>
+                    @endforelse
                 </div>
                 <div class="mt-8 text-center">
                     <a href="{{ url('/') }}" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded-lg inline-block transition-colors">
